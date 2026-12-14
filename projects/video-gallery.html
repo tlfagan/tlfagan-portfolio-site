@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Gallery — Tim Fagan</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<style>main{max-width:640px;}</style>
+</head>
+<body>
+<main style="margin:0 auto;padding:48px 24px;">
+  <a href="../index.html#projects" style="font-size:12px;color:var(--text-muted);text-decoration:none;">← Back to projects</a>
+  <h1 style="margin-top:24px;">Video Gallery</h1>
+  <p class="role">Concept, filming, editing and sound by me.</p>
+
+  <div class="video-grid">
+
+    <!-- Edit each title and line below. If you change a title, update the iframe's title="" to match. -->
+    <figure class="video-item">
+      <button type="button" class="video-vertical video-cover" data-video="saQBfFGOVGc" data-title="September Spotlight" aria-label="Play September Spotlight"><img src="../assets/gallery/cover-september.jpg" alt=""></button>
+      <figcaption>
+        <h2>September Spotlight</h2>
+        <p>A gift idea aimed at sports fans.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="video-item">
+      <button type="button" class="video-vertical video-cover" data-video="XcyNNNwXfhA" data-title="Holiday Spotlight" aria-label="Play Holiday Spotlight"><img src="../assets/gallery/cover-holiday.jpg" alt=""></button>
+      <figcaption>
+        <h2>Holiday Spotlight</h2>
+        <p>A short piece built around the holidays.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="video-item">
+      <iframe class="video-vertical" src="https://www.youtube-nocookie.com/embed/JpTBzYwLLVc?rel=0&amp;playsinline=1" title="Dodgers Zoom Out" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>
+        <h2>Dodgers Zoom Out</h2>
+        <p>Starts on handwritten names, then pulls back to reveal the full artwork.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="video-item">
+      <iframe class="video-vertical" src="https://www.youtube-nocookie.com/embed/058f-_gV9jE?rel=0&amp;playsinline=1" title="Phish Zoom Out" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+      <figcaption>
+        <h2>Phish Zoom Out</h2>
+        <p>Hand-lettered song titles that form a portrait as the view pulls back.</p>
+      </figcaption>
+    </figure>
+
+  </div>
+</main>
+<script>
+  // Videos with a cover image load the YouTube player only when clicked.
+  document.querySelectorAll('.video-cover').forEach((cover) => {
+    cover.addEventListener('click', () => {
+      const player = document.createElement('iframe');
+      player.className = 'video-vertical';
+      player.title = cover.dataset.title;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; web-share';
+      player.allowFullscreen = true;
+      player.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.video}?rel=0&playsinline=1&autoplay=1`;
+      cover.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>
+</body>
+</html>
